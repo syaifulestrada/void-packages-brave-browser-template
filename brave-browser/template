@@ -1,0 +1,31 @@
+# Template file for 'brave-browser'
+pkgname=brave-browser
+version=1.91.178
+revision=1
+archs="x86_64"
+hostmakedepends="rpmextract"
+short_desc="Brave browser non nightly"
+maintainer="syaifulestrada <syaifultheminister@gmail.com>"
+license="GPL-3.0-or-later"
+homepage="https://www.brave.com"
+changelog="https://www.brave.com/latest"
+distfiles="https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser-${version}-1.x86_64.rpm"
+checksum=a038e595d6d1dfae9c04779472a30bf77d652cd9f5a8f6bc2d8a1a2604ebed60
+
+do_install() {
+    rm -f etc/cron.daily/brave-browser
+    vcopy "*" /
+    vmkdir usr/share/pixmaps
+
+    for size in 16 24 32 48 64 128 256; do
+        if [ -f "opt/brave.com/brave/product_logo_${size}.png" ]; then
+            vinstall opt/brave.com/brave/product_logo_${size}.png 644 \
+                usr/share/icons/hicolor/${size}x${size}/apps brave-browser.png
+        fi
+    done
+
+    if [ -f "opt/brave.com/brave/product_logo_128.png" ]; then
+        vinstall opt/brave.com/brave/product_logo_128.png 644 \
+            usr/share/pixmaps brave-browser.png
+    fi
+}
